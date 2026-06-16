@@ -1,0 +1,38 @@
+<!-- @dsCard group="Brand" viewport="700x260" name="Imagery — duotone & cinematic" subtitle="Desaturated, high-contrast, cool-neutral. Portraits get an ink/ochre duotone." -->
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 24px; background: var(--surface-page); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .cell { }
+  .frame { height: 150px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); position: relative; overflow: hidden; }
+  /* Placeholder "photo": layered neutral gradients standing in for a desaturated jobsite/portrait image. */
+  .ph { position:absolute; inset:0; background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,0.04) 0 14px, transparent 14px 30px),
+      linear-gradient(160deg, #3a3f47 0%, #20242b 55%, #14161a 100%); }
+  .grade { position:absolute; inset:0; }
+  .duo { mix-blend-mode: normal; background: linear-gradient(160deg, rgba(22,24,28,0.15), rgba(192,132,62,0.42)); mix-blend-mode: overlay; }
+  .name { font-family: var(--font-sans); font-size: 12px; font-weight: 600; color: var(--text-primary); margin-top: 9px; }
+  .desc { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); margin-top: 2px; letter-spacing: 0.04em; }
+  .ph-tag { position:absolute; left:8px; bottom:8px; font-family:var(--font-mono); font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(246,244,238,0.6); }
+</style></head>
+<body>
+  <div class="grid">
+    <div class="cell">
+      <div class="frame"><div class="ph"></div><div class="ph-tag">placeholder</div></div>
+      <div class="name">Architecture / jobsite</div>
+      <div class="desc">grayscale · contrast 1.05</div>
+    </div>
+    <div class="cell">
+      <div class="frame"><div class="ph" style="background:linear-gradient(150deg,#4a4f57,#23262c 60%,#16181c)"></div><div class="grade duo"></div><div class="ph-tag">placeholder</div></div>
+      <div class="name">Guest portrait — duotone</div>
+      <div class="desc">ink shadows → ochre light</div>
+    </div>
+    <div class="cell">
+      <div class="frame" style="background:var(--ink-900)"><div class="ph" style="opacity:0.5"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(22,24,28,0.9))"></div><div class="ph-tag">placeholder</div></div>
+      <div class="name">Hero w/ protection gradient</div>
+      <div class="desc">ink scrim for legible type</div>
+    </div>
+  </div>
+</body></html>

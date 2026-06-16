@@ -1,0 +1,32 @@
+<!-- @dsCard group="Brand" viewport="700x230" name="Accent discipline" subtitle="Monochrome-forward. One ochre moment per view — substance over hype." -->
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 24px; background: var(--surface-page); }
+  .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .panel { border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 20px; background: var(--surface-card); }
+  .eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+  h4 { font-family: var(--font-display); font-size: 19px; font-weight: 700; letter-spacing:-0.01em; margin: 0 0 14px; color: var(--text-primary); }
+  .cta { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; font-family: var(--font-sans); font-size: 13px; font-weight: 600; border-radius: var(--radius-md); }
+  .ochre { background: var(--ochre-500); color: var(--ink-900); border: 1px solid var(--ochre-600); }
+  .ghost { background: transparent; color: var(--text-primary); border: 1px solid var(--border-strong); }
+  .caption { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-top: 16px; }
+  .row { display: flex; gap: 10px; }
+</style></head>
+<body>
+  <div class="panels">
+    <div class="panel">
+      <div class="eyebrow">Do</div>
+      <h4>The margin is in the schedule</h4>
+      <div class="row"><span class="cta ochre">Listen now</span><span class="cta ghost">Show notes</span></div>
+      <div class="caption">✓ One ochre action · everything else neutral</div>
+    </div>
+    <div class="panel">
+      <div class="eyebrow">Avoid</div>
+      <h4 style="color:var(--ochre-700)">The margin is in the schedule</h4>
+      <div class="row"><span class="cta ochre">Listen now</span><span class="cta ochre">Show notes</span></div>
+      <div class="caption">✕ Ochre everywhere dilutes the signal</div>
+    </div>
+  </div>
+</body></html>

@@ -1,0 +1,24 @@
+<!-- @dsCard group="Colors" viewport="700x200" name="Ochre — accent" subtitle="The single construction-yellow accent. Used surgically, never decoratively." -->
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 24px; background: var(--surface-page); }
+  .row { display: flex; gap: 14px; }
+  .sw { flex: 1; }
+  .chip { height: 64px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); }
+  .name { font-family: var(--font-sans); font-size: 12px; font-weight: 600; color: var(--text-primary); margin-top: 9px; }
+  .hex { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .note { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-top: 18px; }
+</style></head>
+<body>
+  <div class="row">
+    <div class="sw"><div class="chip" style="background:var(--ochre-700)"></div><div class="name">Ochre 700</div><div class="hex">#8E6812</div></div>
+    <div class="sw"><div class="chip" style="background:var(--ochre-600)"></div><div class="name">Ochre 600</div><div class="hex">#B08218</div></div>
+    <div class="sw"><div class="chip" style="background:var(--ochre-500)"></div><div class="name">Ochre 500 ◆</div><div class="hex">#E1AF22</div></div>
+    <div class="sw"><div class="chip" style="background:var(--ochre-400)"></div><div class="name">Ochre 400</div><div class="hex">#E7C04C</div></div>
+    <div class="sw"><div class="chip" style="background:var(--ochre-200)"></div><div class="name">Ochre 200</div><div class="hex">#F4E0AB</div></div>
+    <div class="sw"><div class="chip" style="background:var(--ochre-100)"></div><div class="name">Ochre 100</div><div class="hex">#F8ECCF</div></div>
+  </div>
+  <div class="note">◆ Ochre 500 — primary accent · 600 hover/pressed · 100 tint surfaces</div>
+</body></html>

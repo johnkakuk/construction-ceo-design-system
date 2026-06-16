@@ -1,0 +1,86 @@
+<!-- @dsCard group="Components" viewport="700x740" name="Media — player, waveform, episode card" subtitle="Play controls, waveform scrubber, timestamps, episode card, player bar" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="../../styles.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { margin: 0; padding: 24px; background: var(--surface-page); }
+  .lbl { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 14px; }
+  .block { margin-bottom: 26px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+  const { PlayButton, Waveform, Timestamp, EpisodeCard, AudioPlayerBar } = window.ConstructionCEODesignSystem_6d73cf;
+
+  function Demo() {
+    const [playing, setPlaying] = React.useState(true);
+    const [prog, setProg] = React.useState(0.42);
+    return (
+      <div>
+        <div className="block">
+          <div className="lbl">Play controls</div>
+          <div style={{display:'flex', alignItems:'center', gap:16}}>
+            <PlayButton playing={playing} onToggle={()=>setPlaying(p=>!p)} size={64} />
+            <PlayButton playing={false} size={48} />
+            <PlayButton tone="inverse" size={48} />
+            <PlayButton tone="ghost" size={48} />
+          </div>
+        </div>
+
+        <div className="block">
+          <div className="lbl">Waveform scrubber</div>
+          <Waveform progress={prog} bars={80} height={56} onSeek={setProg} />
+          <div style={{display:'flex', gap:14, marginTop:10, alignItems:'center'}}>
+            <Timestamp seconds={Math.round(prog*4380)} />
+            <span style={{flex:1}}></span>
+            <Timestamp seconds={4380} />
+          </div>
+        </div>
+
+        <div className="block">
+          <div className="lbl">Timestamps</div>
+          <div style={{display:'flex', gap:10, alignItems:'center'}}>
+            <Timestamp seconds={724} />
+            <Timestamp seconds={6138} />
+            <Timestamp seconds={184} onClick={()=>{}} />
+            <Timestamp seconds={902} onClick={()=>{}} active />
+          </div>
+        </div>
+
+        <div className="block">
+          <div className="lbl">Episode card</div>
+          <EpisodeCard
+            number="S4 · E12"
+            title="The margin is in the schedule"
+            guestName="Dana Whitfield" guestRole="CEO, Whitfield Industrial"
+            durationSeconds={4380}
+            topics={['scheduling','margin','prefab']}
+            playing={false}
+            onPlay={()=>{}}
+          />
+        </div>
+
+        <div className="block" style={{marginBottom:0}}>
+          <div className="lbl">Player bar</div>
+          <div style={{border:'1px solid var(--border-subtle)', borderRadius:'var(--radius-lg)', overflow:'hidden'}}>
+            <AudioPlayerBar
+              title="The margin is in the schedule" guest="Dana Whitfield · S4 · E12"
+              playing={playing} currentSeconds={Math.round(prog*4380)} durationSeconds={4380}
+              onToggle={()=>setPlaying(p=>!p)} onSeek={setProg} speed="1.25×"
+            />
+          </div>
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body>
+</html>

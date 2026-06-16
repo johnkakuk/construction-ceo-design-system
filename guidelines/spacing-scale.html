@@ -1,0 +1,21 @@
+<!-- @dsCard group="Spacing" viewport="700x230" name="Spacing scale" subtitle="4px base grid — the rhythm of every layout" -->
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 26px; background: var(--surface-page); display: flex; flex-direction: column; gap: 9px; }
+  .row { display: flex; align-items: center; gap: 16px; }
+  .bar { height: 16px; background: var(--ochre-500); border-radius: var(--radius-xs); }
+  .tok { font-family: var(--font-mono); font-size: 11px; color: var(--text-primary); width: 86px; flex: 0 0 auto; }
+  .px { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+</style></head>
+<body>
+  <div class="row"><span class="tok">--space-1</span><span class="bar" style="width:4px"></span><span class="px">4px</span></div>
+  <div class="row"><span class="tok">--space-2</span><span class="bar" style="width:8px"></span><span class="px">8px</span></div>
+  <div class="row"><span class="tok">--space-3</span><span class="bar" style="width:12px"></span><span class="px">12px</span></div>
+  <div class="row"><span class="tok">--space-4</span><span class="bar" style="width:16px"></span><span class="px">16px</span></div>
+  <div class="row"><span class="tok">--space-6</span><span class="bar" style="width:24px"></span><span class="px">24px</span></div>
+  <div class="row"><span class="tok">--space-8</span><span class="bar" style="width:32px"></span><span class="px">32px</span></div>
+  <div class="row"><span class="tok">--space-12</span><span class="bar" style="width:48px"></span><span class="px">48px</span></div>
+  <div class="row"><span class="tok">--space-16</span><span class="bar" style="width:64px"></span><span class="px">64px</span></div>
+</body></html>

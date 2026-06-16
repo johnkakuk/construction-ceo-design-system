@@ -1,0 +1,115 @@
+<!-- @dsCard group="Components" viewport="700x620" name="Core — buttons, badges, tags, cards" subtitle="Buttons, icon buttons, badges, tags, cards, avatars, dividers" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="stylesheet" href="../../styles.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { margin: 0; padding: 24px; background: var(--surface-page); }
+  .grid { display: flex; flex-direction: column; gap: 22px; }
+  .row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .lbl { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+  .block { }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+  const { Button, IconButton, Badge, Tag, Card, Avatar, Divider } = window.ConstructionCEODesignSystem_6d73cf;
+
+  const Play = () => (<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>);
+  const Arrow = () => (<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>);
+  const Share = () => (<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>);
+  const Bookmark = () => (<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>);
+
+  function Demo() {
+    return (
+      <div className="grid">
+        <div className="block">
+          <div className="lbl">Buttons</div>
+          <div className="row">
+            <Button variant="primary" rightIcon={<Arrow/>}>Listen now</Button>
+            <Button variant="secondary">Show notes</Button>
+            <Button variant="inverse" leftIcon={<Play/>}>Play episode</Button>
+            <Button variant="ghost">Share</Button>
+            <Button variant="danger">Unsubscribe</Button>
+            <Button variant="primary" disabled>Disabled</Button>
+          </div>
+          <div className="row" style={{marginTop: 12}}>
+            <Button size="sm" variant="secondary">Small</Button>
+            <Button size="md" variant="secondary">Medium</Button>
+            <Button size="lg" variant="secondary">Large</Button>
+          </div>
+        </div>
+
+        <div className="block">
+          <div className="lbl">Icon buttons</div>
+          <div className="row">
+            <IconButton label="Play" variant="accent"><Play/></IconButton>
+            <IconButton label="Bookmark" variant="secondary"><Bookmark/></IconButton>
+            <IconButton label="Share" variant="ghost"><Share/></IconButton>
+            <IconButton label="Play" variant="inverse"><Play/></IconButton>
+          </div>
+        </div>
+
+        <div className="block">
+          <div className="lbl">Badges</div>
+          <div className="row">
+            <Badge tone="accent">New</Badge>
+            <Badge tone="neutral" variant="outline">S4 · E12</Badge>
+            <Badge tone="success">Published</Badge>
+            <Badge tone="warning">Draft</Badge>
+            <Badge tone="info">Transcript</Badge>
+            <Badge tone="inverse" mono={false}>Premium</Badge>
+          </div>
+        </div>
+
+        <div className="block">
+          <div className="lbl">Tags</div>
+          <div className="row">
+            <Tag active>All</Tag>
+            <Tag onClick={()=>{}}>Risk management</Tag>
+            <Tag onClick={()=>{}}>Prefabrication</Tag>
+            <Tag onClick={()=>{}}>Labor</Tag>
+            <Tag removable onRemove={()=>{}}>Megaprojects</Tag>
+          </div>
+        </div>
+
+        <div className="block">
+          <div className="lbl">Cards & avatars</div>
+          <div className="row" style={{alignItems:'stretch'}}>
+            <Card padding="md" style={{width: 280}}>
+              <div style={{display:'flex', gap:12, alignItems:'center'}}>
+                <Avatar name="Dana Whitfield" size={44} />
+                <div>
+                  <div style={{fontWeight:700, fontSize:15}}>Dana Whitfield</div>
+                  <div style={{fontFamily:'var(--font-mono)', fontSize:12, color:'var(--text-muted)'}}>CEO · Whitfield Industrial</div>
+                </div>
+              </div>
+              <Divider style={{margin:'14px 0'}} />
+              <div style={{fontSize:13, color:'var(--text-secondary)', lineHeight:1.5}}>Scaling a mechanical contractor past $1B without losing the field.</div>
+            </Card>
+            <Card padding="md" elevation="raised" interactive style={{width: 240, display:'flex', flexDirection:'column', justifyContent:'space-between'}}>
+              <div>
+                <Badge tone="accent">Episode 112</Badge>
+                <div style={{fontWeight:700, fontSize:16, marginTop:10, lineHeight:1.25}}>The margin is in the schedule</div>
+              </div>
+              <div style={{display:'flex', alignItems:'center', gap:8, marginTop:14}}>
+                <Avatar name="Marcus Reyes" duotone size={28} shape="circle" />
+                <span style={{fontSize:12, color:'var(--text-muted)'}}>Interactive card</span>
+              </div>
+            </Card>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body>
+</html>
